@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.mcpmesh/mcp",
+  "title": "MCP Mesh — MCP Pre-Flight DNS, Scanner v5 Grader & Transparency Log",
+  "description": "Security grading, 128k token-tax audits, rug-pull diffs & Merkle pins for live MCP servers.",
+  "version": "2.1.0",
+  "websiteUrl": "https://mcpmesh.com",
+  "repository": {
+    "url": "https://github.com/mcpmesh/mcpmesh-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcpmesh.com/api/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://mcpmesh.com/mcpmesh-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "license": "CC-BY-SA-4.0",
+      "scanner_version": "v5",
+      "methodology": "https://mcpmesh.com/methodology",
+      "self_audit": "https://mcpmesh.com/server/mcpmesh",
+      "capabilities": {
+        "tools": [
+          "preflight_mcp",
+          "check_stack_token_tax",
+          "get_server_dossier",
+          "compare_mcp_servers",
+          "get_mcp_advisories",
+          "get_methodology",
+          "get_mcp_mutations",
+          "get_mcp_leaderboard",
+          "get_mcp_history",
+          "verify_mcp_hash",
+          "search_tools",
+          "generate_mcp_pin"
+        ],
+        "resources": [
+          "mcpmesh://methodology",
+          "mcpmesh://advisories",
+          "mcpmesh://self-audit"
+        ],
+        "prompts": [
+          "audit_mcp_stack",
+          "compare_mcps"
+        ]
+      }
+    }
+  }
+}
