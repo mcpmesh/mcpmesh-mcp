@@ -99,7 +99,7 @@ python3 verify.py --live --server mcpmesh
 | `audit_mcp_url` | Stateless, SSRF-hardened live audit of any public `https://` MCP endpoint or `server.json` manifest |
 | `get_protocol_history` | MCP specification evolution timeline (`2024-11-05` → `2025-11-25`, SEP-1865 MCP Apps) and live adoption telemetry |
 | `verify_mcp_hash` | Verify whether a `schema_sha256` hash was observed in the Merkle transparency log |
-| `search_tools` | Search 26,600+ individual MCP tools by keyword, capability label, token ceiling, or OWASP cleanliness |
+| `search_tools` | Search 21,000+ individual MCP tools by keyword, capability label, token ceiling, or OWASP cleanliness |
 | `generate_mcp_pin` | Generate Ed25519 (`EdDSA`) signed `mcp-lock.json` pins (verifiable via `/.well-known/jwks.json`) and a `mcpmesh/pin-action@v1` GitHub Actions workflow |
 | `open_mcpmesh_dashboard` | Render the interactive MCP Mesh Token-Tax & Security Radar dashboard view for a stack |
 | `search` | OpenAI Deep Research / Custom MCP Connector compatible read-only server & tool search |
