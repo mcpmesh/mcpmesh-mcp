@@ -3,7 +3,7 @@
   "name": "com.mcpmesh/mcp",
   "title": "MCP Mesh — MCP Pre-Flight DNS, Scanner v5 Grader & Transparency Log",
   "description": "Security grading, 128k token-tax audits, rug-pull diffs & Merkle pins for live MCP servers.",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "websiteUrl": "https://mcpmesh.com",
   "repository": {
     "url": "https://github.com/mcpmesh/mcpmesh-mcp",
@@ -51,6 +51,7 @@
           "generate_mcp_pin",
           "discover_repo_mcps",
           "get_mcp_dependencies",
+          "evaluate_mcp_policy",
           "search",
           "fetch"
         ],

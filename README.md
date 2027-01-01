@@ -12,6 +12,7 @@ Verify any Model Context Protocol (MCP) server **before** your agent connects:
 - **OWASP MCP03/MCP06** tool-poisoning, cross-tool shadowing, HITL annotation-mismatch, and exfiltration scans
 - **Cross-Server Lethal Trifecta** (Untrusted Input + Private Data + Outbound Channel), tool-name collisions & **1-Click Read-Only Diet Profiles** (`allowedTools`)
 - **Per-Server Dependency & Blast-Radius Graph** — code-to-endpoint provenance, 1-hop & hidden 2-hop GDPR DPA subprocessors, shared SPOFs, and lockfile → `.mcp.json` + Ed25519 CycloneDX SBOM generation (`/stack`)
+- **Declarative Zero-Trust MCP Policy Firewall (`/policy`, `POST /v1/policy/evaluate`, `evaluate_mcp_policy`)** — enforce 4 built-in presets (`startup-lean`, `enterprise-soc2`, `eu-zero-ai-subprocessors`, `zero-trifecta-strict`) or custom JSON rules with atomic `clm:` violation citations, Read-Only Diet auto-remediation simulation, and Ed25519 signed receipts
 - **Ed25519 (`EdDSA`) Signed Verdicts (`/.well-known/jwks.json`) & Append-Only RFC 6962 Merkle Transparency Log** anchored daily at `00:30 UTC` to GitHub + Bitcoin OpenTimestamps
 
 ![Webflow vs PostHog MCP Comparison](https://mcpmesh.com/og/compare/webflow-vs-posthog.png)
@@ -30,10 +31,10 @@ This repository holds the Official MCP Registry manifest (`server.json`), discov
 
 ---
 
-## Quick Connect (Zero Auth · Read-Only · Streamable HTTP · v2.2.0)
+## Quick Connect (Zero Auth · Read-Only · Streamable HTTP · v2.3.0)
 
 **Remote Endpoint:** `https://mcpmesh.com/api/mcp`  
-**Server Version:** `2.2.0` · **Protocol:** Streamable HTTP (JSON-RPC 2.0, `2025-03-26` / `2025-06-18` / `2025-11-25`) · **Auth:** None required (optional free `X-Api-Key` via `POST https://mcpmesh.com/v1/keys`) · **All 21 tools:** `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`
+**Server Version:** `2.3.0` · **Protocol:** Streamable HTTP (JSON-RPC 2.0, `2025-03-26` / `2025-06-18` / `2025-11-25`) · **Auth:** None required (optional free `X-Api-Key` via `POST https://mcpmesh.com/v1/keys`) · **All 22 tools:** `readOnlyHint: true`, `destructiveHint: false` (`audit_mcp_url` sets `openWorldHint: true`; all other 21 tools set `openWorldHint: false`)
 
 ### Claude Code
 ```bash
@@ -69,7 +70,7 @@ python3 verify.py --live --server mcpmesh
 
 ---
 
-## Available MCP Tools (21 — All Read-Only + `outputSchema`)
+## Available MCP Tools (22 — All Read-Only + `outputSchema`)
 
 | Tool | Purpose |
 |---|---|
@@ -86,6 +87,7 @@ python3 verify.py --live --server mcpmesh
 | `get_mcp_claim` | Resolve atomic verifiable claim citations (`clm:<slug>:<hash12>:<type>`) with inline RFC 6962 Merkle proofs |
 | `get_mcp_dependencies` | Per-server code-to-endpoint provenance, corporate ownership, 1-hop & hidden 2-hop GDPR DPA subprocessors, downstream blast radius, paired MCPs, and similar MCP peers |
 | `discover_repo_mcps` | Analyze repo manifests (`package.json`, `requirements.txt`, `go.mod`, etc.) or `.mcp.json` to generate audited Read-Only Diet configs, transitive subprocessor X-Ray, and Ed25519 CycloneDX SBOM |
+| `evaluate_mcp_policy` | Evaluate an MCP stack against a Declarative Zero-Trust Policy preset (`startup-lean`, `enterprise-soc2`, `eu-zero-ai-subprocessors`, `zero-trifecta-strict`) or custom thresholds, returning `ALLOW`/`WARN`/`BLOCK`, atomic `clm:` violation citations, Read-Only Diet auto-remediation, and Ed25519 signed receipt |
 | `audit_mcp_url` | Stateless, SSRF-hardened live audit of any public `https://` MCP endpoint or `server.json` manifest |
 | `get_protocol_history` | MCP specification evolution timeline (`2024-11-05` → `2025-11-25`, SEP-1865 MCP Apps) and live adoption telemetry |
 | `verify_mcp_hash` | Verify whether a `schema_sha256` hash was observed in the Merkle transparency log |
@@ -121,6 +123,7 @@ Or drop [skills/mcp-preflight/SKILL.md](./skills/mcp-preflight/SKILL.md) directl
 
 ## Links & Security
 - **Web App:** https://mcpmesh.com
+- **Declarative Policy Firewall:** https://mcpmesh.com/policy
 - **Methodology & Grading Spec:** https://mcpmesh.com/methodology
 - **Self-Audit (`Grade A+ 100/100`):** https://mcpmesh.com/server/mcpmesh
 - **Ed25519 Public Keys (JWKS):** https://mcpmesh.com/.well-known/jwks.json
