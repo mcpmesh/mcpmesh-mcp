@@ -25,7 +25,7 @@ This repository holds the Official MCP Registry manifest (`server.json`), discov
 
 | Repository | License | What's Published |
 |---|---|---|
-| **[mcpmesh/scanner-benchmarks](https://github.com/mcpmesh/scanner-benchmarks)** | MIT | Open-source deterministic **Scanner v5 rules (`scanner.py`)**, 36-case OWASP/false-positive benchmark corpus, 5 documented static-scanning blind spots, and zero-dependency evaluator (`python3 evaluate.py --strict`) |
+| **[mcpmesh/scanner-benchmarks](https://github.com/mcpmesh/scanner-benchmarks)** | MIT | Open-source deterministic **Scanner v5 + `trust-v1` engine (`scanner.py`)**, 36-case OWASP/false-positive benchmark corpus, 5 documented static-scanning blind spots, `evaluate.py --strict`, and standalone zero-dependency grade rebuilder (`python3 verify_grade.py --url https://mcpmesh.com/api/mcp --compare-mcpmesh mcpmesh`) |
 | **[mcpmesh/transparency-log](https://github.com/mcpmesh/transparency-log)** | CC-BY-SA-4.0 | Daily `00:30 UTC` append-only Merkle roots (`roots-v2/`), hash-chained `chain-v2.jsonl`, Bitcoin OpenTimestamps proof (`chain-v2.jsonl.ots`), errata log (`corrections.jsonl`), and zero-dependency RFC 8032 **Ed25519 + RFC 6962** offline verifier (`python3 verify.py --live --server mcpmesh`) |
 | **[mcpmesh/pin-action](https://github.com/mcpmesh/pin-action)** | MIT | Zero-dependency GitHub Action (`uses: mcpmesh/pin-action@v1`) for CI schema-drift pinning, Lethal Trifecta gating, and SARIF 2.1.0 security alerts |
 
@@ -36,10 +36,18 @@ This repository holds the Official MCP Registry manifest (`server.json`), discov
 **Remote Endpoint:** `https://mcpmesh.com/api/mcp`  
 **Server Version:** `2.3.0` · **Protocol:** Streamable HTTP (JSON-RPC 2.0, `2025-03-26` / `2025-06-18` / `2025-11-25`) · **Auth:** None required (optional free `X-Api-Key` via `POST https://mcpmesh.com/v1/keys`) · **All 22 tools:** `readOnlyHint: true`, `destructiveHint: false` (`audit_mcp_url` sets `openWorldHint: true`; all other 21 tools set `openWorldHint: false`)
 
-### Claude Code
-```bash
-claude mcp add --transport http mcpmesh https://mcpmesh.com/api/mcp
-```
+### 1-Click Install (Cursor · VS Code · Claude Code · Preflight Skill)
+
+- **[Install in Cursor (1-click)](cursor://anysphere.cursor-deeplink/mcp/install?name=mcpmesh&config=eyJ1cmwiOiJodHRwczovL21jcG1lc2guY29tL2FwaS9tY3AifQ%3D%3D)**
+- **[Install in VS Code (1-click)](vscode:mcp/install?%7B%22name%22%3A%22mcpmesh%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcpmesh.com%2Fapi%2Fmcp%22%7D)**
+- **Claude Code (1-liner):**
+  ```bash
+  claude mcp add --transport http mcpmesh https://mcpmesh.com/api/mcp
+  ```
+- **Agent Pre-Flight Skill (1-liner):**
+  ```bash
+  npx skills add mcpmesh/mcpmesh-mcp
+  ```
 
 ### Cursor / VS Code / Windsurf (`mcp.json`)
 ```json
