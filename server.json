@@ -3,7 +3,7 @@
   "name": "com.mcpmesh/mcp",
   "title": "MCP Mesh — MCP Pre-Flight DNS, Scanner v5 Grader & Transparency Log",
   "description": "Security grading, 128k token-tax audits, rug-pull diffs & Merkle pins for live MCP servers.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "websiteUrl": "https://mcpmesh.com",
   "repository": {
     "url": "https://github.com/mcpmesh/mcpmesh-mcp",
@@ -19,7 +19,9 @@
     {
       "src": "https://mcpmesh.com/mcpmesh-icon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "_meta": {
@@ -30,23 +32,36 @@
       "self_audit": "https://mcpmesh.com/server/mcpmesh",
       "capabilities": {
         "tools": [
+          "open_mcpmesh_dashboard",
           "preflight_mcp",
           "check_stack_token_tax",
           "get_server_dossier",
           "compare_mcp_servers",
           "get_mcp_advisories",
+          "get_mcp_events",
           "get_methodology",
+          "get_protocol_history",
+          "audit_mcp_url",
           "get_mcp_mutations",
           "get_mcp_leaderboard",
           "get_mcp_history",
+          "get_mcp_claim",
           "verify_mcp_hash",
           "search_tools",
-          "generate_mcp_pin"
+          "generate_mcp_pin",
+          "discover_repo_mcps",
+          "get_mcp_dependencies",
+          "search",
+          "fetch"
         ],
         "resources": [
           "mcpmesh://methodology",
           "mcpmesh://advisories",
-          "mcpmesh://self-audit"
+          "mcpmesh://events",
+          "mcpmesh://protocol-history",
+          "mcpmesh://self-audit",
+          "mcpmesh://jwks.json",
+          "ui://mcpmesh/dashboard.html"
         ],
         "prompts": [
           "audit_mcp_stack",
