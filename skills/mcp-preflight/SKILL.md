@@ -30,7 +30,9 @@ Before installing, enabling, or recommending any third-party MCP server (in `.cu
   - Total **128k context utilization %** and **\$/1,000 turns**
   - Any **Lethal Trifecta** (`UNTRUSTED_INPUT` + `PRIVATE_DATA` + `OUTBOUND_CHANNEL`) exfiltration chain and which single tool/server to restrict to break the chain
   - Any **cross-server tool-name collisions** (e.g. duplicate `create_project` or `list_domains`)
-- Offer `generate_mcp_pin(vendors=[...])` to produce an HMAC-signed `mcp-lock.json` for CI rug-pull protection.
+- Offer `generate_mcp_pin(vendors=[...])` to produce an Ed25519 (`EdDSA`) signed `mcp-lock.json` (verifiable via `https://mcpmesh.com/.well-known/jwks.json`) and a `mcpmesh/pin-action@v1` GitHub Actions workflow for CI rug-pull protection.
+- For supply-chain provenance, 1-hop & hidden 2-hop GDPR DPA subprocessors, or blast radius, call `get_mcp_dependencies(vendor="<slug>")` or `discover_repo_mcps(...)`.
+- To cite an individual verifiable fact with an inline RFC 6962 Merkle proof, call `get_mcp_claim(claim_id="clm:...")`.
 
 ### 3. Comparing Alternatives
 - Call `compare_mcp_servers(a="<slugA>", b="<slugB>")` and summarize the winner across Grade, token delta, USD/1k turns saved, OWASP risk, and combined Toxic Flow.
