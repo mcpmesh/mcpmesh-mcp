@@ -2,6 +2,7 @@
 
 [![MCP Mesh Self-Audit Grade](https://mcpmesh.com/badge/mcpmesh.svg)](https://mcpmesh.com/server/mcpmesh)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.mcpmesh%2Fmcp-c8ff3a?style=flat&labelColor=0d0e13)](https://registry.modelcontextprotocol.io/v0.1/servers/com.mcpmesh%2Fmcp/versions/latest)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-mcpmesh%2Fpin--action-ff7a00?style=flat&labelColor=0d0e13&logo=github)](https://github.com/marketplace/actions/mcpmesh-pin-rug-pull-guard)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-22f1ff?style=flat&labelColor=0d0e13)](https://creativecommons.org/licenses/by-sa/4.0/)
 
 **Deterministic (zero-LLM) MCP Pre-Flight DNS, Scanner v5 Grader, Supply-Chain Dependency Graph & Cryptographic Transparency Log.**
@@ -27,7 +28,7 @@ This repository holds the Official MCP Registry manifest (`server.json`), discov
 |---|---|---|
 | **[mcpmesh/scanner-benchmarks](https://github.com/mcpmesh/scanner-benchmarks)** | MIT | Open-source deterministic **Scanner v5 + `trust-v1` engine (`scanner.py`)**, 36-case OWASP/false-positive benchmark corpus, 5 documented static-scanning blind spots, `evaluate.py --strict`, and standalone zero-dependency grade rebuilder (`python3 verify_grade.py --url https://mcpmesh.com/api/mcp --compare-mcpmesh mcpmesh`) |
 | **[mcpmesh/transparency-log](https://github.com/mcpmesh/transparency-log)** | CC-BY-SA-4.0 | Daily `00:30 UTC` append-only Merkle roots (`roots-v2/`), hash-chained `chain-v2.jsonl`, Bitcoin OpenTimestamps proof (`chain-v2.jsonl.ots`), errata log (`corrections.jsonl`), and zero-dependency RFC 8032 **Ed25519 + RFC 6962** offline verifier (`python3 verify.py --live --server mcpmesh`) |
-| **[mcpmesh/pin-action](https://github.com/mcpmesh/pin-action)** | MIT | Zero-dependency GitHub Action (`uses: mcpmesh/pin-action@v1`) for CI schema-drift pinning, Lethal Trifecta gating, and SARIF 2.1.0 security alerts |
+| **[mcpmesh/pin-action](https://github.com/mcpmesh/pin-action)** ([GitHub Marketplace](https://github.com/marketplace/actions/mcpmesh-pin-rug-pull-guard)) | MIT | Zero-dependency GitHub Action (`uses: mcpmesh/pin-action@v1`) for CI schema-drift pinning, Declarative Policy Firewall gating, Lethal Trifecta checks, and SARIF 2.1.0 security alerts |
 
 ---
 
@@ -131,6 +132,7 @@ Or drop [skills/mcp-preflight/SKILL.md](./skills/mcp-preflight/SKILL.md) directl
 
 ## Links & Security
 - **Web App:** https://mcpmesh.com
+- **GitHub Marketplace Action:** https://github.com/marketplace/actions/mcpmesh-pin-rug-pull-guard
 - **Declarative Policy Firewall:** https://mcpmesh.com/policy
 - **Methodology & Grading Spec:** https://mcpmesh.com/methodology
 - **Self-Audit (`Grade A+ 100/100`):** https://mcpmesh.com/server/mcpmesh
