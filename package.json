@@ -1,0 +1,52 @@
+{
+  "name": "@mcpmesh/mcp",
+  "version": "2.3.0",
+  "description": "Zero-dependency open-source MCP server (stdio & Streamable HTTP) for mcpmesh.com — 22 read-only tools for 128k token-tax audits, OWASP MCP03 scans, policy firewall & Ed25519 JWKS verification.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://mcpmesh.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcpmesh/mcpmesh-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mcpmesh/mcpmesh-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "owasp",
+    "ed25519",
+    "mcpmesh",
+    "stdio",
+    "streamable-http"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "mcpmesh-mcp": "./bin/mcpmesh-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/server.mjs",
+    "./catalog": "./src/catalog.mjs",
+    "./client": "./src/client.mjs",
+    "./verify": "./src/verify.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/mcpmesh-mcp.mjs --stdio",
+    "start:http": "node bin/mcpmesh-mcp.mjs --http",
+    "test": "node --test tests/*.test.mjs",
+    "verify:live": "node bin/mcpmesh-mcp.mjs --verify-live"
+  }
+}

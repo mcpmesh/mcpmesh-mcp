@@ -3,7 +3,8 @@
 [![MCP Mesh Self-Audit Grade](https://mcpmesh.com/badge/mcpmesh.svg)](https://mcpmesh.com/server/mcpmesh)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.mcpmesh%2Fmcp-c8ff3a?style=flat&labelColor=0d0e13)](https://registry.modelcontextprotocol.io/v0.1/servers/com.mcpmesh%2Fmcp/versions/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-mcpmesh%2Fpin--action-ff7a00?style=flat&labelColor=0d0e13&logo=github)](https://github.com/marketplace/actions/mcpmesh-pin-rug-pull-guard)
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-22f1ff?style=flat&labelColor=0d0e13)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-22f1ff?style=flat&labelColor=0d0e13)](./LICENSE)
+[![Data License: CC BY-SA 4.0](https://img.shields.io/badge/Data-CC%20BY--SA%204.0-22f1ff?style=flat&labelColor=0d0e13)](https://creativecommons.org/licenses/by-sa/4.0/)
 
 **Deterministic (zero-LLM) MCP Pre-Flight DNS, Scanner v5 Grader, Supply-Chain Dependency Graph & Cryptographic Transparency Log.**
 
@@ -20,12 +21,15 @@ Verify any Model Context Protocol (MCP) server **before** your agent connects:
 
 ---
 
-## Open-Source Verification & Security Repositories
+## Open-Source MCP Server, Scanner & Verifier Repositories
 
-This repository holds the Official MCP Registry manifest (`server.json`), discovery metadata, and agent pre-flight skill for the hosted `https://mcpmesh.com/api/mcp` service. All deterministic scanner rules, cryptographic verifiers, and CI tooling are open-source across the `@mcpmesh` GitHub organization:
+This repository ships the **zero-dependency MIT-licensed open-source reference & self-hostable MCP server** (`src/server.mjs`, `src/client.mjs`, `src/catalog.mjs`, `src/verify.mjs`, `bin/mcpmesh-mcp.mjs`) supporting both `stdio` and Streamable HTTP transports, backed by the public `https://mcpmesh.com/v1/*` REST APIs with built-in local Ed25519 (`EdDSA`) JWKS verification — alongside the Official MCP Registry manifest (`server.json`) and agent pre-flight skill.
+
+> **Architecture transparency:** The hosted `https://mcpmesh.com/api/mcp` endpoint serves the identical 22-tool / 7-resource / 2-prompt contract directly from the indexed datastore. Every trust-critical layer (MCP server adapter, deterministic Scanner v5 rules, and cryptographic Merkle/Ed25519 verifiers) is open-source and independently auditable across `@mcpmesh`:
 
 | Repository | License | What's Published |
 |---|---|---|
+| **[mcpmesh/mcpmesh-mcp](https://github.com/mcpmesh/mcpmesh-mcp)** | MIT (code) / CC-BY-SA-4.0 (data) | Zero-dependency Node 20+ open-source MCP server (`stdio` + Streamable HTTP), exact 22-tool catalog (`src/catalog.mjs`), local Ed25519 JWKS verifier (`src/verify.mjs`), live parity checker (`npm run verify:live`), `server.json`, and pre-flight skill |
 | **[mcpmesh/scanner-benchmarks](https://github.com/mcpmesh/scanner-benchmarks)** | MIT | Open-source deterministic **Scanner v5 + `trust-v1` engine (`scanner.py`)**, 36-case OWASP/false-positive benchmark corpus, 5 documented static-scanning blind spots, `evaluate.py --strict`, and standalone zero-dependency grade rebuilder (`python3 verify_grade.py --url https://mcpmesh.com/api/mcp --compare-mcpmesh mcpmesh`) |
 | **[mcpmesh/transparency-log](https://github.com/mcpmesh/transparency-log)** | CC-BY-SA-4.0 | Daily `00:30 UTC` append-only Merkle roots (`roots-v2/`), hash-chained `chain-v2.jsonl`, Bitcoin OpenTimestamps proof (`chain-v2.jsonl.ots`), errata log (`corrections.jsonl`), and zero-dependency RFC 8032 **Ed25519 + RFC 6962** offline verifier (`python3 verify.py --live --server mcpmesh`) |
 | **[mcpmesh/pin-action](https://github.com/mcpmesh/pin-action)** ([GitHub Marketplace](https://github.com/marketplace/actions/mcpmesh-pin-rug-pull-guard)) | MIT | Zero-dependency GitHub Action (`uses: mcpmesh/pin-action@v1`) for CI schema-drift pinning, Declarative Policy Firewall gating, Lethal Trifecta checks, and SARIF 2.1.0 security alerts |
@@ -49,6 +53,28 @@ This repository holds the Official MCP Registry manifest (`server.json`), discov
   ```bash
   npx skills add mcpmesh/mcpmesh-mcp
   ```
+
+### Self-Hosted / Local `stdio` or Streamable HTTP (Zero Dependencies · Node 20+)
+
+Run the audited open-source MCP server locally over `stdio` or Streamable HTTP (with local Ed25519 JWKS verification on returned verdicts & policy receipts):
+
+```bash
+git clone https://github.com/mcpmesh/mcpmesh-mcp && cd mcpmesh-mcp
+
+# Run unit tests (zero npm install needed)
+npm test
+
+# Verify 1:1 22-tool parity & live Ed25519 JWKS signature against mcpmesh.com
+npm run verify:live
+
+# Start over stdio (for local MCP clients)
+node bin/mcpmesh-mcp.mjs --stdio
+
+# Or start a local Streamable HTTP server on 127.0.0.1:3333/mcp
+node bin/mcpmesh-mcp.mjs --http --port 3333
+```
+
+Optional environment variables: `MCPMESH_API_KEY` (free higher-quota key from `https://mcpmesh.com/keys`), `MCPMESH_BASE_URL` (default `https://mcpmesh.com`).
 
 ### Cursor / VS Code / Windsurf (`mcp.json`)
 ```json
